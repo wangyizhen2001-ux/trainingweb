@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonalizeMe | Support</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>
+    function handleSupport(event) {
+      event.preventDefault();
+      const name = event.target.name.value.trim();
+      alert(`Thanks ${name}, our support team will contact you soon!`);
+      event.target.reset();
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">PersonalizeMe</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plans.html">Training Plans</a></li>
+          <li><a href="dashboard.html">My Plan</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="support.html" class="active">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Support & Feedback</h2>
+    <p style="text-align:center; max-width:650px; margin:0 auto 2rem;">Have questions or need help? Fill out the form below and our support team will assist you.</p>
+    <form onsubmit="handleSupport(event)" style="max-width:500px;margin:0 auto;">
+      <label for="name">Your Name</label>
+      <input type="text" name="name" id="name" required />
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" required />
+      <label for="subject">Subject</label>
+      <input type="text" name="subject" id="subject" required />
+      <label for="message">Message</label>
+      <textarea name="message" id="message" rows="4" required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2025 PersonalizeMe. All rights reserved.</p>
+    <p>
+      <a href="community.html">Community</a> |
+      <a href="support.html">Support</a> |
+      <a href="resources.html">Resources</a>
+    </p>
+  </footer>
+</body>
+</html>

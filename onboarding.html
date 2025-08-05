@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonalizeMe | Get Started</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Simple client-side form submission handling
+    function handleSubmit(event) {
+      event.preventDefault();
+      const form = event.target;
+      const name = form.name.value.trim();
+      alert(`Thank you, ${name}! Your personalized journey will begin shortly.`);
+      // Redirect to dashboard for demonstration purposes
+      window.location.href = 'dashboard.html';
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">PersonalizeMe</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plans.html">Training Plans</a></li>
+          <li><a href="dashboard.html">My Plan</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Get Started</h2>
+    <p style="text-align:center; max-width:600px; margin:0 auto 2rem;">Fill in the form below to create your account and receive a personalized plan based on your preferences.</p>
+    <form onsubmit="handleSubmit(event)">
+      <label for="name">Full Name</label>
+      <input type="text" name="name" id="name" required />
+      <label for="email">Email Address</label>
+      <input type="email" name="email" id="email" required />
+      <label for="goal">Primary Goal</label>
+      <select name="goal" id="goal" required>
+        <option value="">--Select your goal--</option>
+        <option value="fitness">Fitness</option>
+        <option value="career">Career Development</option>
+        <option value="learning">Learning & Skills</option>
+      </select>
+      <label for="preferences">Describe your preferences / schedule</label>
+      <textarea name="preferences" id="preferences" rows="4" placeholder="Tell us about your availability, preferred workout times, or learning subjects"></textarea>
+      <button type="submit">Create My Plan</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2025 PersonalizeMe. All rights reserved.</p>
+    <p>
+      <a href="community.html">Community</a> |
+      <a href="support.html">Support</a> |
+      <a href="resources.html">Resources</a>
+    </p>
+  </footer>
+</body>
+</html>

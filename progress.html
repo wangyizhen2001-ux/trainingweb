@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonalizeMe | Progress</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">PersonalizeMe</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plans.html">Training Plans</a></li>
+          <li><a href="dashboard.html">My Plan</a></li>
+          <li><a href="progress.html" class="active">Progress</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Your Progress</h2>
+    <p style="text-align:center; max-width:650px; margin:0 auto 2rem;">Visualize your training and learning metrics over time. Use this dashboard to understand your progress, identify trends, and adjust your plan.</p>
+    <div class="chart-container">
+      <canvas id="progressChart"></canvas>
+    </div>
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="dashboard.html" class="btn-primary">Back to My Plan</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2025 PersonalizeMe. All rights reserved.</p>
+    <p>
+      <a href="community.html">Community</a> |
+      <a href="support.html">Support</a> |
+      <a href="resources.html">Resources</a>
+    </p>
+  </footer>
+  <script>
+    // Generate a sample line chart showing progress across weeks
+    document.addEventListener('DOMContentLoaded', function() {
+      const ctx = document.getElementById('progressChart').getContext('2d');
+      new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: ['Week 1','Week 2','Week 3','Week 4','Week 5','Week 6'],
+          datasets: [
+            {
+              label: 'Workouts Completed',
+              data: [2, 3, 4, 3, 5, 4],
+              borderColor: '#0096c7',
+              backgroundColor: 'rgba(0, 150, 199, 0.2)',
+              tension: 0.3,
+            },
+            {
+              label: 'Learning Modules Completed',
+              data: [1, 2, 2, 3, 3, 4],
+              borderColor: '#007a9e',
+              backgroundColor: 'rgba(0, 122, 158, 0.2)',
+              tension: 0.3,
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: {
+              position: 'top',
+            },
+            title: {
+              display: true,
+              text: 'Progress Over Time'
+            }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              title: {
+                display: true,
+                text: 'Count'
+              }
+            },
+            x: {
+              title: {
+                display: true,
+                text: 'Time (weeks)'
+              }
+            }
+          }
+        }
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,264 @@
+/*
+  Global styles for the Personalized Training Plan website
+  The design uses a neutral base with a vibrant accent colour and emphasizes
+  whitespace, clear typography and responsive layouts.  Navigation is
+  simplified and the interface adapts gracefully to small and large screens.
+*/
+
+/* Root theme variables */
+:root {
+  --base-bg: #f9fafb; /* very light neutral background */
+  --base-text: #232323; /* dark text colour */
+  --accent: #0096c7; /* vibrant accent colour (aqua/blue) */
+  --accent-light: #e0f5fb; /* light tint of accent for hovers */
+  --neutral-light: #ffffff;
+  --neutral-dark: #2e2e2e;
+  --radius: 6px;
+  --transition: 0.25s ease;
+  --font-heading: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--base-bg);
+  color: var(--base-text);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: #006994; /* darker accent on hover */
+}
+
+/* Navigation bar */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--neutral-light);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+}
+
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.logo {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  font-size: 1.4rem;
+  color: var(--accent);
+}
+
+nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 1.2rem;
+}
+
+nav li {
+  position: relative;
+}
+
+nav a {
+  font-weight: 500;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+nav a:hover {
+  background-color: var(--accent-light);
+}
+
+/* Hero section */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 1rem;
+  background-image: linear-gradient(135deg, var(--accent-light) 0%, var(--neutral-light) 100%);
+}
+
+.hero h1 {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  margin-bottom: 1rem;
+  color: var(--neutral-dark);
+}
+
+.hero p {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin-bottom: 2rem;
+  color: var(--base-text);
+}
+
+.btn-primary {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--neutral-light);
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  transition: background-color var(--transition);
+}
+
+.btn-primary:hover {
+  background-color: #007a9e;
+}
+
+/* Features section */
+.features {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 3rem 1rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature {
+  background-color: var(--neutral-light);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.feature h3 {
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-family: var(--font-heading);
+}
+
+.feature p {
+  font-size: 0.95rem;
+}
+
+/* Footer */
+footer {
+  background-color: var(--neutral-dark);
+  color: #ddd;
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+footer a {
+  color: #ddddff;
+  margin: 0 0.5rem;
+}
+
+/* Form styles */
+form {
+  background-color: var(--neutral-light);
+  padding: 2rem;
+  border-radius: var(--radius);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+  max-width: 500px;
+  margin: 2rem auto;
+}
+
+form label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+}
+
+form input[type="text"],
+form input[type="email"],
+form select,
+form textarea {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid #ccc;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+}
+
+form button {
+  display: inline-block;
+  background-color: var(--accent);
+  color: var(--neutral-light);
+  border: none;
+  padding: 0.7rem 1.4rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+form button:hover {
+  background-color: #007a9e;
+}
+
+/* Charts & dashboard */
+.chart-container {
+  width: 100%;
+  max-width: 700px;
+  margin: 2rem auto;
+}
+
+/* Utility classes */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 1.8rem;
+  }
+  .hero p {
+    font-size: 1rem;
+  }
+  nav ul {
+    gap: 0.6rem;
+  }
+}
+
+/* Dark mode overrides */
+body.dark {
+  --base-bg: #1f2933;
+  --base-text: #f2f2f2;
+  --neutral-light: #2d3748;
+  --neutral-dark: #121c27;
+  --accent: #00b4d8;
+  --accent-light: rgba(0,180,216,0.15);
+}

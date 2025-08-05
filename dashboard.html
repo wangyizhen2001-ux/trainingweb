@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonalizeMe | My Plan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <script>
+    // Simulated plan data for demonstration
+    document.addEventListener('DOMContentLoaded', function() {
+      // Here we could load plan details from localStorage or an API
+      const planNameEl = document.getElementById('plan-name');
+      const nextSessionEl = document.getElementById('next-session');
+      planNameEl.textContent = 'Fitness & Mobility';
+      nextSessionEl.textContent = 'Full body strength training, 30 mins (Tomorrow at 10:00 AM)';
+    });
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">PersonalizeMe</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plans.html">Training Plans</a></li>
+          <li><a href="dashboard.html" class="active">My Plan</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="community.html">Community</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">My Personalized Plan</h2>
+    <div class="feature-grid" style="grid-template-columns: 1fr 1fr; gap:2rem;">
+      <div class="feature">
+        <h3>Current Program</h3>
+        <p id="plan-name">Loading...</p>
+        <p>Based on your preferences and progress.</p>
+        <a href="plans.html" class="btn-primary">Change Program</a>
+      </div>
+      <div class="feature">
+        <h3>Next Session</h3>
+        <p id="next-session">Loading...</p>
+        <p>Stay motivated! Schedule sessions seamlessly.</p>
+        <a href="progress.html" class="btn-primary">View Progress</a>
+      </div>
+    </div>
+    <div style="margin-top:3rem; text-align:center;">
+      <a href="progress.html" class="btn-primary">Go to Progress Dashboard</a>
+    </div>
+  </main>
+  <footer>
+    <p>&copy; 2025 PersonalizeMe. All rights reserved.</p>
+    <p>
+      <a href="community.html">Community</a> |
+      <a href="support.html">Support</a> |
+      <a href="resources.html">Resources</a>
+    </p>
+  </footer>
+</body>
+</html>

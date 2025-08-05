@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PersonalizeMe | Community</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+  <style>
+    .post-list {
+      max-width: 700px;
+      margin: 0 auto;
+      list-style: none;
+      padding: 0;
+    }
+    .post {
+      background-color: var(--neutral-light);
+      border-radius: var(--radius);
+      padding: 1rem 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    }
+    .post h4 {
+      margin: 0 0 0.5rem;
+      font-family: var(--font-heading);
+    }
+    .post small {
+      color: #888;
+    }
+    .post p {
+      margin: 0.5rem 0 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav-container">
+      <div class="logo">PersonalizeMe</div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="plans.html">Training Plans</a></li>
+          <li><a href="dashboard.html">My Plan</a></li>
+          <li><a href="progress.html">Progress</a></li>
+          <li><a href="community.html" class="active">Community</a></li>
+          <li><a href="resources.html">Resources</a></li>
+          <li><a href="settings.html">Settings</a></li>
+          <li><a href="support.html">Support</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    <h2 class="section-title">Community</h2>
+    <p style="text-align:center; max-width:650px; margin:0 auto 2rem;">Share your progress, ask questions and cheer on fellow members. Community keeps you accountable and inspired.</p>
+    <ul class="post-list" id="postList">
+      <li class="post">
+        <h4>Alice <small>• April 30, 2025</small></h4>
+        <p>Just finished week 4 of my career development plan! Loving the leadership modules so far.</p>
+      </li>
+      <li class="post">
+        <h4>Marcus <small>• April 29, 2025</small></h4>
+        <p>Completed my first 10K run thanks to the adaptive fitness program! 🏃‍♂️💪</p>
+      </li>
+      <li class="post">
+        <h4>Jasmine <small>• April 28, 2025</small></h4>
+        <p>The micro-learning coding lessons are perfect during lunch breaks. Anyone else doing the Python course?</p>
+      </li>
+    </ul>
+    <form id="newPostForm" style="max-width:700px;margin:2rem auto;" onsubmit="event.preventDefault();addPost();">
+      <label for="author">Your Name</label>
+      <input type="text" id="author" required />
+      <label for="message">Message</label>
+      <textarea id="message" rows="3" required></textarea>
+      <button type="submit">Post</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2025 PersonalizeMe. All rights reserved.</p>
+    <p>
+      <a href="community.html">Community</a> |
+      <a href="support.html">Support</a> |
+      <a href="resources.html">Resources</a>
+    </p>
+  </footer>
+  <script>
+    // Append new posts to the list (client-side only)
+    function addPost() {
+      const authorField = document.getElementById('author');
+      const messageField = document.getElementById('message');
+      const author = authorField.value.trim();
+      const message = messageField.value.trim();
+      if (!author || !message) return;
+      const postList = document.getElementById('postList');
+      const listItem = document.createElement('li');
+      listItem.className = 'post';
+      const now = new Date();
+      const month = now.toLocaleString('default', {month: 'long'});
+      const day = now.getDate();
+      const year = now.getFullYear();
+      listItem.innerHTML = `<h4>${author} <small>• ${month} ${day}, ${year}</small></h4><p>${message}</p>`;
+      postList.prepend(listItem);
+      authorField.value = '';
+      messageField.value = '';
+    }
+  </script>
+</body>
+</html>
